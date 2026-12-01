@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="icon" type="image/png" href="./../assets/icons/favicon.png">
+  <title>Despesas | Controlizze</title>
+  <link rel="stylesheet" href=".././css/style.css">
+  <link rel="stylesheet" href=".././css/despesas.css">
+</head>
+<body>
+
+  <main class="container-principal">
+
+    <section class="introducao">
+      <p class="mes">Despesas de <span id="data-atual"></span></p>
+      <h1>Para onde foi seu dinheiro?</h1>
+      <p class="subtitulo">
+        Anote cada gasto, veja quanto sobrou e confira se está dentro da divisão que você montou no simulador
+      </p>
+    </section>
+
+    <section class="resumo">
+
+      <div class="resumo-item">
+        <label for="renda">Renda do mês</label>
+        <input type="text" id="renda" inputmode="decimal" placeholder="R$0,00">
+      </div>
+
+      <div class="resumo-item">
+        <p>Total gasto</p>
+        <strong id="total-gasto">R$0,00</strong>
+      </div>
+
+      <div class="resumo-item">
+        <p>Saldo restante</p>
+        <strong id="saldo-restante">R$0,00</strong>
+      </div>
+
+    </section>
+
+    <div class="area-formulario">
+
+      <section class="nova-despesa">
+        <h2>Nova despesa</h2>
+
+        <form id="form-despesa">
+
+          <label for="descricao">Descrição</label>
+          <input type="text" id="descricao" placeholder="Ex: Lanche na faculdade" required>
+
+          <div class="campos-linha">
+
+            <div class="campo">
+              <label for="valor">Valor</label>
+              <input type="text" id="valor" inputmode="decimal" placeholder="R$15,00" required>
+            </div>
+
+            <div class="campo">
+              <label for="categoria">Categoria</label>
+              <select id="categoria">
+                <option value="necessidades">Necessidades</option>
+                <option value="lazer">Lazer</option>
+                <option value="alimentacao">Alimentação</option>
+                <option value="objetivos">Objetivos</option>
+                <option value="transporte">Transporte</option>
+                <option value="reserva">Reserva</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="data">Data</label>
+              <input type="date" id="data" required>
+            </div>
+
+            <button type="submit">Adicionar</button>
+
+          </div>
+        </form>
+      </section>
+
+      <aside class="dica-do-dia">
+        <h3>Dica do dia</h3>
+        <p id="texto-dica">Todas as categorias estão dentro do esperado. Continue anotando!</p>
+      </aside>
+
+    </div>
+
+    <section class="lista-despesas">
+
+      <div class="lista-topo">
+
+        <div class="lista-titulo">
+          <h2>Suas despesas</h2>
+          <p id="contador">0 lançamentos</p>
+        </div>
+
+        <div class="filtros">
+          <button type="button" class="filtro" data-categoria="todas">Todas</button>
+          <button type="button" class="filtro" data-categoria="necessidades">Necessidades</button>
+          <button type="button" class="filtro" data-categoria="lazer">Lazer</button>
+          <button type="button" class="filtro" data-categoria="objetivos">Objetivos</button>
+          <button type="button" class="filtro" data-categoria="reserva">Reserva</button>
+        </div>
+
+      </div>
+
+      <ul id="lista-despesas">
+        <!-- As despesas serão inseridas aqui via JavaScript -->
+      </ul>
+
+    </section>
+
+  </main>
+
+  <script src="./../js/components.js"></script>
+  <script src="./../js/despesas.js"></script>
+
+</body>
+</html>
