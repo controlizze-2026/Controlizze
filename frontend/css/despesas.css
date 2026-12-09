@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --fundo: #0c0c12;
+  --card: #1b1b2f;
+  --campo: #262640;
+  --roxo: #7c3aed;
+  --texto: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: 'Poppins', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input,
+select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--campo);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+select {
+  appearance: none;
+}
+
+input[type="date"] {
+  color-scheme: dark;
+}
+
+::placeholder {
+  color: #cfcfe0;
+  opacity: 1;
+}
+
+/* ========================================== */
+/* CONTEÚDO DA PÁGINA DE DESPESAS             */
+/* ========================================== */
+
+main {
+  margin: 0 4%;
+}
+
+.introducao {
+  padding-top: 50px;
+}
+
+.mes {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.introducao h1 {
+  margin: 12px 0 14px;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.subtitulo {
+  max-width: 500px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: 29% 31% 40%;
+  margin-top: 50px;
+  padding: 32px 0;
+  border-radius: 18px;
+  background-color: var(--card);
+}
+
+.resumo-item {
+  padding-left: 8.7%;
+}
+
+.resumo-item:first-child {
+  padding-left: 4%;
+}
+
+.resumo-item + .resumo-item {
+  border-left: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.resumo-item label,
+.resumo-item p {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.resumo-item strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.resumo-item input {
+  height: auto;
+  padding: 0;
+  background-color: transparent;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.resumo-item input:focus {
+  outline: none;
+}
+
+.area-formulario {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 65px;
+  padding-left: 3%;
+}
+
+.nova-despesa {
+  width: 67%;
+}
+
+.nova-despesa h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.campos-linha {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  margin-top: 22px;
+}
+
+.campo {
+  flex: 1;
+}
+
+.campos-linha button {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background-color: var(--roxo);
+  color: var(--texto);
+  font-size: 15px;
+  font-weight: 700;
+  transition: filter 0.3s;
+}
+
+.campos-linha button:hover {
+  filter: brightness(1.2);
+}
+
+.dica-do-dia {
+  width: 19%;
+  margin-top: 40px;
+  padding: 16px;
+  border-radius: 14px;
+  background-color: var(--card);
+}
+
+.dica-do-dia h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dica-do-dia p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lista-despesas {
+  width: 75%;
+  margin-top: 45px;
+  margin-left: 2%;
+  padding: 22px;
+  border-radius: 18px;
+  background-color: var(--card);
+}
+
+.lista-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.lista-titulo h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#contador {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.filtros {
+  display: flex;
+  gap: 20px;
+}
+
+.filtro {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background-color: var(--roxo);
+  color: var(--texto);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#lista-despesas {
+  margin-top: 24px;
+}
+
+.despesa {
+  display: grid;
+  grid-template-columns: 28px 1fr auto 24px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.despesa:last-child {
+  border-bottom: none;
+}
+
+.icone-categoria {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.nome {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.preco {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.excluir {
+  background: none;
+}
+
+.excluir img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resumo financeiro mensal do Controlizze.">
+  <title>Resultados | Controlizze</title>
+  <link rel="icon" type="image/png" href="./../assets/icons/favicon.png">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href=".././css/style.css">
+  <link rel="stylesheet" href=".././css/resultados.css">
+</head>
+<body>
+  <div class="dashboard">
+   
+    <main class="container-principal" id="resultados">
+      
+      <section class="balance-section" aria-labelledby="balance-heading">
+        <h1 id="balance-heading" class="eyebrow">SALDO DISPONÍVEL:</h1>
+        <p class="helper-text">Medido conforme aos seus gastos e ganhos registrados</p>
+
+        <div class="balance-value">
+          <strong class="money-counter" data-count="320" data-delay="310">R$ 0,00</strong>
+          <span>restantes</span>
+        </div>
+
+        <div class="spending-summary">
+          <p>Gaste no máximo <strong>R$ 21,30 / dia</strong> para fechar no verde</p>
+          <span class="comparison">Você gastou 12% a menos do que na semana passada</span>
+        </div>
+
+        <div class="progress-track" role="img" aria-label="Progresso da meta: aproximadamente 89 por cento">
+          <span class="progress-fill"></span>
+        </div>
+        <p class="progress-caption">Progresso da meta</p>
+      </section>
+
+      <section class="overview-grid" aria-label="Visão geral dos gastos">
+        <div class="category-panel">
+          <h2 class="section-title">Gráfico de Categorias</h2>
+          <div class="chart-content">
+            <div class="donut-chart" role="img" aria-label="Gráfico de categorias">
+                <div class="donut-hole">
+                  <strong>R$ 0,00</strong>
+                  <span>gasto total</span>
+                </div>
+              </div>
+
+              <ul class="legend" id="legenda-grafico">
+              </ul>
+          </div>
+        </div>
+
+        <div class="insights-panel insights-card">
+          <h2 class="section-title">Alertas e Insights</h2>
+          <ul class="insights-list">
+            <li><span class="bullet"></span><span><strong>80%</strong> do Lazer usado</span></li>
+            <li><span class="bullet"></span><span>Fatura do cartão<br>vence em 3 dias</span></li>
+          </ul>
+        </div>
+      </section>
+
+<section class="goals-section" aria-labelledby="goals-heading">
+  <div class="goals-header">
+    <h2 id="goals-heading" class="section-title">Minhas Metas (Caixinhas)</h2>
+    <button class="btn-add-goal" id="btn-add-goal">+ Nova Meta</button>
+  </div>
+  <div class="goal-list" id="goal-list">
+  </div>
+</section>
+
+<dialog class="goal-modal" id="modal-add-goal">
+  <div class="goal-modal-content">
+    <button class="goal-modal-close" id="close-goal-modal">X</button>
+    <h2>Nova Meta</h2>
+    <form id="form-goal">
+      <div class="form-field">
+        <label for="goal-name">Nome da Meta</label>
+        <input type="text" id="goal-name" placeholder="Ex: Viagem para a praia" required>
+      </div>
+      <div class="form-field">
+        <label for="goal-emoji">Emoji (Opcional)</label>
+        <input type="text" id="goal-emoji" placeholder="🎯" maxlength="2">
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="goal-target">Valor Alvo (R$)</label>
+          <input type="number" id="goal-target" step="0.01" min="0" placeholder="1000.00" required>
+        </div>
+        <div class="form-field">
+          <label for="goal-current">Já Guardado (R$)</label>
+          <input type="number" id="goal-current" step="0.01" min="0" placeholder="0.00" value="0">
+        </div>
+      </div>
+      <button type="submit" class="btn-submit-goal">Salvar Meta</button>
+    </form>
+  </div>
+</dialog>
+
+      <section class="activity-grid" aria-label="Movimentações financeiras">
+        <div class="transactions-panel">
+          <h2 class="section-title">Últimas Transações</h2>
+          <div class="transaction-list">
+            <div class="transaction-row"><span class="transaction-name"><span aria-hidden="true">🥖</span> RU / Almoço</span><span class="dash">—</span><strong>R$ 40,00</strong><time>Hoje</time></div>
+            <div class="transaction-row"><span class="transaction-name"><span aria-hidden="true">🚌</span> Recarga do Bilhete Único</span><span class="dash">—</span><strong>R$ 20,00</strong><time>Ontem</time></div>
+            <div class="transaction-row"><span class="transaction-name"><span aria-hidden="true">🎧</span> Spotify Universitário</span><span class="dash">—</span><strong>R$ 11,90</strong><time>26/10</time></div>
+          </div>
+          <button class="history-btn" data-modal="modal-transacoes">Ver histórico geral</button>
+        </div>
+
+        <div class="recurring-panel">
+          <h2 class="section-title">Gastos Recorrentes</h2>
+          <div class="recurring-list">
+            <div class="recurring-row"><span><span aria-hidden="true">🎧</span> Spotify</span><span class="dash">—</span><strong>R$ 11,90</strong></div>
+            <div class="recurring-row"><span><span aria-hidden="true">🍿</span> Netflix</span><span class="dash">—</span><strong>R$ 51,90</strong></div>
+            <div class="recurring-row"><span><span aria-hidden="true">💳</span> Anuidade do Cartão</span><span class="dash">—</span><strong>R$ 15,90</strong></div>
+          </div>
+          <button class="history-btn" data-modal="modal-recorrentes">Ver gastos completos</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- POPUP - HISTÓRICO TRANSAÇÕES -->
+  <dialog class="history-modal" id="modal-transacoes">
+    <div class="history-content">
+      <button class="history-close" data-close>X</button>
+      <h2>Últimas Transações</h2>
+      <p class="history-future">Histórico futuro</p>
+    </div>
+  </dialog>
+
+  <!-- POPUP - HISTÓRICO RECORRENTES -->
+  <dialog class="history-modal" id="modal-recorrentes">
+    <div class="history-content">
+      <button class="history-close" data-close>X</button>
+      <h2>Gastos Recorrentes</h2>
+      <p class="history-future">Histórico futuro</p>
+    </div>
+  </dialog>
+
+  <script src="./../js/components.js"></script>
+  <script src="./../js/resultados.js"></script>
+</body>
+</html>
